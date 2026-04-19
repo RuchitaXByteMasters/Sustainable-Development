@@ -8,44 +8,46 @@ document.addEventListener('DOMContentLoaded', () => {
     if(dashTemp && dashAqi) {
         
         const loadDashboardData = (lat, lon) => {
-            // Build URL with optional coords
-            let url = 'php/api.php';
-            if (lat && lon) {
-                url += `?lat=${lat}&lon=${lon}`;
-            }
+            // Default to Amaravati, India if no coordinates provided
+            const finalLat = lat || 20.9320;
+            const finalLon = lon || 77.7523;
 
-            // Fetch data from our PHP backend which securely acts as a proxy to APIs
-            fetch(url)
-                .then(response => response.json())
-                .then(data => {
-                    if(data.status === 'success') {
-                        // Update Temperature
-                        dashTemp.innerText = `${data.weather.temperature}°C`;
-                        
-                        // Update AQI
-                        dashAqi.innerText = data.air_quality.us_aqi;
-                        
-                        // Optional: color code AQI based on value
-                        const aqiVal = parseInt(data.air_quality.us_aqi);
-                        const aqiElement = dashAqi.parentElement;
-                        if(aqiVal <= 50) {
-                            aqiElement.style.borderLeft = '4px solid #66BB6A'; // Good
-                        } else if(aqiVal <= 100) {
-                            aqiElement.style.borderLeft = '4px solid #FFCA28'; // Moderate
-                        } else {
-                            aqiElement.style.borderLeft = '4px solid #EF5350'; // Unhealthy
-                        }
+            // Direct API endpoints (No backend needed! Perfect for Vercel)
+            const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${finalLat}&longitude=${finalLon}&current_weather=true`;
+            const aqiUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${finalLat}&longitude=${finalLon}&current=us_aqi`;
+
+            // Fetch both APIs simultaneously
+            Promise.all([
+                fetch(weatherUrl).then(res => res.json()),
+                fetch(aqiUrl).then(res => res.json())
+            ])
+            .then(([weatherData, aqiData]) => {
+                if (weatherData.current_weather && aqiData.current) {
+                    // Update Temperature
+                    dashTemp.innerText = `${Math.round(weatherData.current_weather.temperature)}°C`;
+                    
+                    // Update AQI
+                    const aqiVal = Math.round(aqiData.current.us_aqi);
+                    dashAqi.innerText = aqiVal;
+                    
+                    // Optional: color code AQI based on value
+                    const aqiElement = dashAqi.parentElement;
+                    if(aqiVal <= 50) {
+                        aqiElement.style.borderLeft = '4px solid #66BB6A'; // Good
+                    } else if(aqiVal <= 100) {
+                        aqiElement.style.borderLeft = '4px solid #FFCA28'; // Moderate
                     } else {
-                        dashTemp.innerText = "N/A";
-                        dashAqi.innerText = "N/A";
-                        console.error("Failed to load dashboard data");
+                        aqiElement.style.borderLeft = '4px solid #EF5350'; // Unhealthy
                     }
-                })
-                .catch(error => {
-                    console.error("API error:", error);
-                    dashTemp.innerText = "N/A";
-                    dashAqi.innerText = "N/A";
-                });
+                } else {
+                    throw new Error("Invalid API structure");
+                }
+            })
+            .catch(error => {
+                console.error("API error directly fetching:", error);
+                dashTemp.innerText = "N/A";
+                dashAqi.innerText = "N/A";
+            });
         };
 
         // Check for Geolocation permission
@@ -56,8 +58,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     loadDashboardData(position.coords.latitude, position.coords.longitude);
                 },
                 (error) => {
-                    // Denied/Failed: Load with default Amaravati coords via backend
-                    console.log("Geolocation denied. Using default location (Amaravati).");
+                    // Denied/Failed: Load with default coords
+                    console.log("Geolocation denied. Using default location.");
                     loadDashboardData();
                 }
             );
