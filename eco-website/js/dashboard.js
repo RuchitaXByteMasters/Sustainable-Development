@@ -13,9 +13,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const finalLon = lon || 77.7523;
 
             // Direct API endpoints (No backend needed! Perfect for Vercel)
-            const weatherUrl = https://api.open-meteo.com/v1/forecast?latitude=${finalLat}&longitude=${finalLon}&current_weather=true;
-            const aqiUrl = https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${finalLat}&longitude=${finalLon}&current=us_aqi;
-
+            var weatherUrl = "https://api.open-meteo.com/v1/forecast?latitude=" + finalLat + "&longitude=" + finalLon + "&current_weather=true";
+            var aqiUrl = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=" + finalLat + "&longitude=" + finalLon + "&current=us_aqi";
             // Fetch both APIs simultaneously
             Promise.all([
                 fetch(weatherUrl).then(res => res.json()),
