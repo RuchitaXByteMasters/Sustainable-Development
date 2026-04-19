@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Environmental Dashboard | EcoFuture</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style-addons.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background-color: #F8FAF9; /* Ensure light clean background like reference */
+        }
+        /* Top right subtle background sphere to match reference */
+        .dash-bg-circle {
+            position: absolute;
+            top: -100px; right: -100px;
+            width: 400px; height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(102,187,106,0.1) 0%, rgba(255,255,255,0) 70%);
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header" class="scrolled">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-leaf"></i> EcoFuture
+            </a>
+            <div class="mobile-toggle" id="mobile-toggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <nav>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="goals.html">SDG Goals</a></li>
+                    <li><a href="tips.html">Eco Tips</a></li>
+                    <li><a href="calculator.html">Calculator</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div>
+                <a href="dashboard.html" class="btn btn-primary" style="padding: 0.5rem 1.25rem; font-size: 0.9rem; margin-right: 1rem;">Dashboard</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="dash-bg-circle"></div>
+
+    <section class="section-padding" style="padding-top: 8rem;">
+        <div class="container">
+            <div style="margin-bottom: 2rem;">
+                <span style="font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">Atmospheric Monitoring System</span>
+                <h1 style="font-size: 2.5rem;">Environmental Dashboard</h1>
+            </div>
+
+            <!-- Top Row Widgets -->
+            <div class="dashboard-layout" style="margin-bottom: 1.5rem;">
+                <!-- Carbon Density -->
+                <div class="dash-top-widget col-span-4" style="background: white; position: relative;">
+                    <i class="fa-solid fa-cloud" style="position: absolute; top: 1.5rem; right: 1.5rem; font-size: 2rem; color: rgba(0,0,0,0.05);"></i>
+                    <h4 style="font-size: 0.8rem; color: var(--secondary-blue); text-transform: uppercase; margin-bottom: 1rem;">Carbon Density</h4>
+                    <div style="font-size: 3rem; font-weight: 700; line-height: 1; margin-bottom: 1rem;">
+                        <span id="co2-val">418.5</span> <span style="font-size: 1rem; font-weight: 500;">PPM</span>
+                    </div>
+                    <span style="color: #EF5350; font-size: 0.85rem; font-weight: 600;"><i class="fa-solid fa-arrow-trend-up"></i> +2.4% vs LY</span>
+                </div>
+
+                <!-- Global Surface Temp -->
+                <div class="dash-top-widget col-span-4" style="background: white; position: relative;">
+                    <i class="fa-solid fa-temperature-half" style="position: absolute; top: 1.5rem; right: 1.5rem; font-size: 2rem; color: rgba(0,0,0,0.05);"></i>
+                    <h4 style="font-size: 0.8rem; color: var(--secondary-blue); text-transform: uppercase; margin-bottom: 1rem;">Global Surface Temp</h4>
+                    <div style="font-size: 3rem; font-weight: 700; line-height: 1; margin-bottom: 1rem; color: var(--primary-green);">
+                        <span id="temp-val">+1.18</span> <span style="font-size: 1rem; font-weight: 500; color: var(--text-dark);">°C</span>
+                    </div>
+                    <span style="color: var(--secondary-blue); font-size: 0.85rem; font-weight: 600;"><i class="fa-solid fa-book"></i> Baseline: 1951-1980</span>
+                </div>
+
+                <!-- Air Quality Index -->
+                <div class="dash-top-widget col-span-4" style="background: white; position: relative;">
+                    <i class="fa-solid fa-wind" style="position: absolute; top: 1.5rem; right: 1.5rem; font-size: 2rem; color: rgba(0,0,0,0.05);"></i>
+                    <h4 style="font-size: 0.8rem; color: var(--secondary-blue); text-transform: uppercase; margin-bottom: 1rem;">Air Quality Index</h4>
+                    <div style="font-size: 3rem; font-weight: 700; line-height: 1; margin-bottom: 1rem; color: var(--primary-green);">
+                        <span id="aqi-val">42</span> <span style="font-size: 1rem; font-weight: 500; color: var(--text-dark);">AQI</span>
+                    </div>
+                    <span style="background: rgba(102, 187, 106, 0.2); color: var(--primary-green); padding: 0.25rem 0.75rem; border-radius: 50px; font-size: 0.75rem; font-weight: 700;">OPTIMAL RANGE</span>
+                </div>
+            </div>
+
+            <!-- Middle Row -->
+            <div class="dashboard-layout" style="margin-bottom: 1.5rem;">
+                
+                <!-- Temperature Trends Chart -->
+                <div class="dash-top-widget col-span-8" style="background: white;">
+                    <div style="display: flex; justify-content: space-between; align-items:flex-start; margin-bottom: 1rem;">
+                        <div>
+                            <h3 style="margin-bottom: 0;">Temperature Trends</h3>
+                            <p style="font-size: 0.85rem;">Decadal thermal progression analysis</p>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <span style="padding: 0.25rem 0.5rem; font-size: 0.75rem; border: 1px solid #ddd; border-radius: 4px;">10Y</span>
+                            <span style="background: var(--dark-green); color: white; padding: 0.25rem 0.5rem; font-size: 0.75rem; border-radius: 4px;">50Y</span>
+                        </div>
+                    </div>
+                    <div style="height: 300px; width: 100%;">
+                        <canvas id="tempChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Regional Pollution -->
+                <div class="dash-top-widget col-span-4" style="background: white;">
+                    <h3 style="margin-bottom: 2rem;">Regional Pollution</h3>
+                    
+                    <div style="margin-bottom: 1.5rem;">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.5rem;">
+                            <span>Southeast Asia</span>
+                            <span style="color: #EF5350;">High</span>
+                        </div>
+                        <div style="width: 100%; background: #f0f0f0; height: 6px; border-radius: 3px;">
+                            <div style="width: 85%; background: #EF5350; height: 100%; border-radius: 3px;"></div>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.5rem;">
+                            <span>Western Europe</span>
+                            <span style="color: var(--secondary-blue);">Moderate</span>
+                        </div>
+                        <div style="width: 100%; background: #f0f0f0; height: 6px; border-radius: 3px;">
+                            <div style="width: 55%; background: var(--secondary-blue); height: 100%; border-radius: 3px;"></div>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.5rem;">
+                            <span>North America</span>
+                            <span style="color: var(--secondary-blue);">Moderate</span>
+                        </div>
+                        <div style="width: 100%; background: #f0f0f0; height: 6px; border-radius: 3px;">
+                            <div style="width: 60%; background: var(--secondary-blue); height: 100%; border-radius: 3px;"></div>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 2rem;">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.5rem;">
+                            <span>Scandinavia</span>
+                            <span style="color: var(--primary-green);">Low</span>
+                        </div>
+                        <div style="width: 100%; background: #f0f0f0; height: 6px; border-radius: 3px;">
+                            <div style="width: 15%; background: var(--primary-green); height: 100%; border-radius: 3px;"></div>
+                        </div>
+                    </div>
+
+                    <button style="width: 100%; background: #E0E0E0; border: none; padding: 1rem; border-radius: var(--radius-sm); font-family: inherit; font-weight: 700; color: var(--text-dark); cursor: pointer;"><i class="fa-solid fa-download"></i> Full Dataset Report</button>
+                </div>
+
+            </div>
+
+            <!-- Bottom Row -->
+            <div class="dashboard-layout">
+                <!-- Satellite Visualizer -->
+                <div class="dash-top-widget col-span-8" style="background-image: url('images/satellite_heat_map.png'); background-size: cover; border: none; position: relative; overflow: hidden;">
+                    <!-- Gradient overlay to make text pop -->
+                    <div style="position: absolute; top:0; left:0; width: 60%; height: 100%; background: linear-gradient(to right, rgba(18, 26, 21, 0.95), rgba(18, 26, 21, 0));"></div>
+                    
+                    <div style="position: relative; z-index: 2; padding: 1rem; color: white; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
+                        <div>
+                            <h3 style="color: white; margin-bottom: 0.5rem;">Satellite Visualizer</h3>
+                            <p style="color: rgba(255,255,255,0.7); max-width: 300px; font-size: 0.85rem;">Real-time spectral analysis of Amazonian deforestation zones.</p>
+                        </div>
+                        <button class="btn btn-primary" style="background: var(--secondary-blue); color: var(--text-dark); border-radius: 50px; align-self: flex-start; margin-top: 2rem;">Initialize Uplink</button>
+                    </div>
+                </div>
+
+                <!-- EcoFuture Research -->
+                <div class="dash-top-widget col-span-4" style="background: white; border: none; box-shadow: 0 4px 15px rgba(0,0,0,0.03);">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                        <i class="fa-solid fa-flask" style="background: var(--primary-green); color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;"></i>
+                        <h3 style="margin-bottom: 0;">EcoFuture Research</h3>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 1.5rem;">
+                        Our current simulation models predict a 15% reduction in local air pollution levels if the proposed 2025 reforestation project in District 9 is implemented within the next fiscal quarter.
+                    </p>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <span style="background: rgba(79, 195, 247, 0.2); color: var(--secondary-blue); padding: 0.25rem 0.75rem; border-radius: 50px; font-size: 0.65rem; font-weight: 700;">#CLIMATE_MODEL_V4</span>
+                        <span style="background: rgba(102, 187, 106, 0.2); color: var(--primary-green); padding: 0.25rem 0.75rem; border-radius: 50px; font-size: 0.65rem; font-weight: 700;">#REFORESTATION</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const loadDashboardData = (lat, lon) => {
+                let url = 'php/api.php';
+                if (lat && lon) {
+                    url += `?lat=${lat}&lon=${lon}`;
+                }
+                fetch(url)
+                    .then(res => res.json())
+                    .then(data => {
+                        if(data.status === 'success') {
+                            document.getElementById('aqi-val').innerText = data.air_quality.us_aqi;
+                        }
+                    });
+            };
+
+            if ("geolocation" in navigator) {
+                navigator.geolocation.getCurrentPosition(
+                    (position) => loadDashboardData(position.coords.latitude, position.coords.longitude),
+                    (error) => loadDashboardData()
+                );
+            } else {
+                loadDashboardData();
+            }
+
+            // Implement Chart.js Bar Chart styling perfectly
+            const ctx = document.getElementById('tempChart').getContext('2d');
+            
+            // Create nice custom gradient for bars (light to dark green)
+            const gradientColors = [
+                'rgba(182, 215, 184, 0.8)',
+                'rgba(159, 202, 162, 0.8)',
+                'rgba(136, 189, 140, 0.8)',
+                'rgba(113, 176, 118, 0.8)',
+                'rgba(90, 163, 96, 0.8)',
+                'rgba(67, 150, 74, 0.8)',
+                'rgba(46, 125, 50, 0.8)', // Primary
+                'rgba(31, 100, 35, 1)'    // Dark
+            ];
+
+            const tempChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['1970', '1985', '2000', '2015', 'PRESENT'],
+                    datasets: [{
+                        label: 'Thermal Anomaly Matrix',
+                        data: [20, 35, 45, 60, 85], // Simulated decadal rise
+                        backgroundColor: gradientColors,
+                        borderWidth: 0,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            display: false, // Hide Y axis per design
+                            beginAtZero: true
+                        },
+                        x: {
+                            grid: { display: false },
+                            border: { display: false },
+                            ticks: {
+                                font: { size: 10, family: 'Inter' },
+                                color: '#999'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }, // Hide legend
+                        tooltip: {
+                            backgroundColor: '#121A15',
+                            padding: 10,
+                            displayColors: false
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

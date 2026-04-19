@@ -1,0 +1,154 @@
+/* Dashboard Specific Grids */
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1.5rem;
+}
+
+.dash-top-widget {
+    background: var(--glass-bg);
+    border-radius: var(--radius-sm);
+    padding: 1.5rem;
+    box-shadow: var(--glass-shadow);
+    border: 1px solid var(--glass-border);
+}
+
+.col-span-4 { grid-column: span 4; }
+.col-span-8 { grid-column: span 8; }
+.col-span-12 { grid-column: span 12; }
+.col-span-6 { grid-column: span 6; }
+
+@media (max-width: 1024px) {
+    .col-span-4 { grid-column: span 6; }
+    .col-span-8 { grid-column: span 12; }
+}
+@media (max-width: 768px) {
+    .dashboard-layout { display: flex; flex-direction: column; }
+}
+
+/* Pillar Cards (Image 1) */
+.pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+}
+
+.pillar-card-large {
+    grid-column: span 6;
+    grid-row: span 2;
+    background-size: cover;
+    background-position: center;
+    border-radius: var(--radius);
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: var(--text-dark);
+    position: relative;
+    overflow: hidden;
+    min-height: 400px;
+    box-shadow: var(--glass-shadow);
+}
+
+/* Add a bright semi-transparent overlay to make text readable */
+.pillar-card-large::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 50%;
+    background: linear-gradient(to top, rgba(255,255,255,0.9), transparent);
+    z-index: 1;
+}
+
+.pillar-card-large > * { position: relative; z-index: 2; }
+
+.pillar-card-small {
+    grid-column: span 3;
+    background: var(--glass-bg);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--glass-shadow);
+    border: 1px solid var(--glass-border);
+}
+
+.pillar-card-green {
+    grid-column: span 6;
+    background: var(--primary-green);
+    color: white;
+    border-radius: var(--radius);
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 10px 30px rgba(46, 125, 50, 0.3);
+}
+
+@media (max-width: 1024px) {
+    .pillar-card-large { grid-column: span 12; }
+    .pillar-card-small { grid-column: span 6; }
+    .pillar-card-green { grid-column: span 12; }
+}
+@media (max-width: 768px) {
+    .pillars-grid { display: flex; flex-direction: column; }
+}
+
+/* Fullscreen Glass Contact Form (Image 3) */
+.glass-fullscreen-bg {
+    min-height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 5rem;
+}
+
+.glass-pane {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: var(--radius);
+    padding: 4rem 3rem;
+    width: 100%;
+    max-width: 800px;
+    margin: 2rem;
+    color: white;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+
+.glass-pane h1 { color: white; margin-bottom: 0.5rem; }
+.glass-pane p { color: rgba(255,255,255,0.8); }
+
+.glass-input {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: var(--radius-sm);
+    width: 100%;
+    font-family: inherit;
+    transition: var(--transition);
+}
+.glass-input::placeholder { color: rgba(255,255,255,0.6); }
+.glass-input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.2);
+    border-color: white;
+}
+
+/* Ensure the dropdown options are visible against dark bg */
+.glass-input option { color: var(--text-dark); }
+
+.btn-white {
+    background: white;
+    color: var(--text-dark);
+    font-weight: 700;
+}
+.btn-white:hover {
+    background: var(--bg-color);
+    transform: translateY(-2px);
+}

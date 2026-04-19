@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco Tips Generator | EcoFuture</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style-addons.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .tip-container {
+            max-width: 600px;
+            margin: 4rem auto;
+            text-align: center;
+        }
+
+        .tip-card {
+            background: white;
+            padding: 4rem 2rem;
+            border-radius: var(--radius);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .tip-card::before {
+            content: '\f10e'; /* quote left */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 4rem;
+            color: rgba(102, 187, 106, 0.1);
+        }
+
+        .tip-text {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 2rem;
+            line-height: 1.4;
+            position: relative;
+            z-index: 1;
+        }
+
+        .fade-transition {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header" class="scrolled">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-leaf"></i> EcoFuture
+            </a>
+            <div class="mobile-toggle" id="mobile-toggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <nav>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="goals.html">SDG Goals</a></li>
+                    <li><a href="tips.html" class="active">Eco Tips</a></li>
+                    <li><a href="calculator.html">Calculator</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div>
+                <a href="dashboard.html" class="btn btn-outline" style="padding: 0.5rem 1.25rem; font-size: 0.9rem; margin-right: 1rem;">Dashboard</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="section-padding" style="padding-top: 8rem; min-height: 100vh; background: var(--glass-bg);">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 1rem;">
+                <h1 class="animate-on-scroll">Daily <span class="text-gradient">Green Actions</span></h1>
+                <p class="animate-on-scroll">Small behavioral changes compound into massive planetary shifts.</p>
+            </div>
+
+            <div class="tip-container animate-on-scroll">
+                <div class="tip-card" id="tip-card">
+                    <p class="tip-text" id="tip-display">Click the button below to generate a smart ecological tip to reduce your footprint today.</p>
+                </div>
+                
+                <button id="generate-tip-btn" class="btn btn-primary" style="margin-top: 2rem; font-size: 1.1rem; padding: 1rem 2.5rem;">
+                    <i class="fa-solid fa-lightbulb"></i> Generate New Tip
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/tips.js"></script>
+</body>
+</html>

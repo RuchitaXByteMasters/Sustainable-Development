@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon Calculator | EcoFuture</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style-addons.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+            margin-top: 2rem;
+        }
+        
+        .score-display {
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+        
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 10px solid var(--glass-border);
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            position: relative;
+        }
+
+        .score-circle::after {
+            content: '';
+            position: absolute;
+            top: -10px; left: -10px; right: -10px; bottom: -10px;
+            border-radius: 50%;
+            border: 10px solid var(--primary-green);
+            border-bottom-color: transparent;
+            border-left-color: transparent;
+            transform: rotate(45deg);
+            transition: var(--transition);
+        }
+
+        @media (max-width: 768px) {
+            .calc-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header" class="scrolled">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-leaf"></i> EcoFuture
+            </a>
+            <div class="mobile-toggle" id="mobile-toggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <nav>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="goals.html">SDG Goals</a></li>
+                    <li><a href="tips.html">Eco Tips</a></li>
+                    <li><a href="calculator.html" class="active">Calculator</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div>
+                <a href="dashboard.html" class="btn btn-outline" style="padding: 0.5rem 1.25rem; font-size: 0.9rem; margin-right: 1rem;">Dashboard</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="section-padding" style="padding-top: 8rem; min-height: 100vh;">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h1 class="animate-on-scroll">Calculate Your <span class="text-gradient">Planetary Impact.</span></h1>
+                <p class="animate-on-scroll">Our algorithm evaluates your lifestyle choices to create a personalized path toward carbon neutrality.</p>
+            </div>
+
+            <div class="calc-grid">
+                <!-- Input Form -->
+                <div class="glass-card animate-on-scroll">
+                    <h3 style="margin-bottom: 1.5rem;"><i class="fa-solid fa-car-side" style="color: var(--primary-green);"></i> Lifestyle Factors</h3>
+                    
+                    <form id="eco-form">
+                        <div class="form-group">
+                            <label class="form-label">Primary Travel Mode</label>
+                            <select id="travel-mode" class="form-control">
+                                <option value="10">Car (Gasoline)</option>
+                                <option value="5">Car (Electric)</option>
+                                <option value="3">Public Transit</option>
+                                <option value="1">Bicycle / Walking</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Monthly Electricity Usage (kWh)</label>
+                            <input type="number" id="electricity" class="form-control" placeholder="e.g. 400" min="0" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Dietary Preference</label>
+                            <select id="diet" class="form-control">
+                                <option value="8">High Meat Consumption</option>
+                                <option value="5">Average Meat Consumption</option>
+                                <option value="3">Vegetarian</option>
+                                <option value="2">Vegan</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Update My Score</button>
+                    </form>
+                </div>
+
+                <!-- Output Display -->
+                <div class="glass-card score-display animate-on-scroll" style="background: rgba(255,255,255,0.85);">
+                    <div class="score-circle" id="score-circle">--</div>
+                    <h3 id="score-text">Awaiting Data</h3>
+                    <p id="score-desc" style="margin-top: 1rem;">Enter your details to generate your environmental impact grade.</p>
+                    
+                    <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center;">
+                        <a href="tips.html" class="btn btn-outline" style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">Get Improvement Tips</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/calculator.js"></script>
+</body>
+</html>
